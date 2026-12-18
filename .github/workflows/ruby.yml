@@ -1,16 +1,7 @@
 name: Ruby
-
-on:
-  push:
-    branches: [ '*' ]
-  pull_request:
-    branches: [ '*' ]
-
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
     - uses: actions/checkout@v4
     - name: Set up Ruby 2.6
@@ -18,8 +9,20 @@ jobs:
       with:
         ruby-version: '2.6'
     - name: Checks
-      run: |
-        ruby .github/osia_convert.rb
+      run: 'ruby .github/osia_convert.rb
+
         gem install awesome_bot
+
         ruby .github/osia_get_links.rb
+
         awesome_bot check-unique.txt --allow-ssl -a 302,429,502 -w xbmc/xbmc,swiftui/fruta
+
+        '
+'on':
+  push:
+    branches:
+    - '*'
+  pull_request:
+    branches:
+    - '*'
+  workflow_dispatch: null
